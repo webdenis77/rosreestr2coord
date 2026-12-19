@@ -26,7 +26,9 @@ def transform_to_wgs(geojson: dict) -> dict:
     result = geojson.copy()
     geom = result["geometry"]
 
-    if geom["type"] == "Polygon":
+    if geom["type"] == "Point":
+        geom["coordinates"] = process_coords([geom["coordinates"]])[0]
+    elif geom["type"] == "Polygon":
         geom["coordinates"] = [process_coords(ring) for ring in geom["coordinates"]]
     elif geom["type"] == "MultiPolygon":
         geom["coordinates"] = [[process_coords(ring) for ring in poly] for poly in geom["coordinates"]]
